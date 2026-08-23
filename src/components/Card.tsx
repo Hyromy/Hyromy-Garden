@@ -61,9 +61,12 @@ export function MagneticCard({
   }
 
   return (
-    <div
-      className={`relative transition-colors duration-300 ${placeholder}`}
-    >
+    <div className="relative">
+      <div
+        aria-hidden
+        className={`absolute inset-px rounded-[inherit] transition-colors duration-300 ${placeholder}`}
+      />
+
       <motion.div
         ref={cardRef}
         onMouseMove={handleMouseMove}

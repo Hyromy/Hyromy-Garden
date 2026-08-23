@@ -1,4 +1,6 @@
+import { useEffect, useRef } from "react"
 import { MagneticCard } from "../components/Card"
+import { InfiniteCarousel } from "../components/Carousel"
 import { Background } from "../layouts/Backgrounds"
 
 export default function Index() {
@@ -7,11 +9,11 @@ export default function Index() {
       type="dotted"
       className="min-h-screen flex flex-col"
     >
-      <div className="flex justify-center p-4">
+      <div className="max-w-6xl w-full mx-auto p-4">
         <MagneticCard
           action="attract"
           className="bg-bg border-2 border-border p-4 hover:border-accent group"
-          placeholder="bg-accent w-full max-w-7xl"
+          placeholder="bg-accent"
           floatingFactor={1.01}
         >
           <Header />
@@ -21,9 +23,9 @@ export default function Index() {
         </MagneticCard>
       </div>
       <Software />
-      <Workshop />
+      {/* <Workshop />
       <Gaming />
-      <Me />
+      <Me /> */}
     </Background>
   )
 }
@@ -50,33 +52,136 @@ function Header() {
 }
 
 function Software() {
-  return (
-    <section>
-      software section
-    </section>
-  )
-}
+  const counterRef = useRef<HTMLSpanElement>(null)
 
-function Workshop() {
-  return (
-    <section>
-      workshop section
-    </section>
-  )
-}
+  // i dont care these names, i just want to optimase the calculations
+  const a = 1000 * 60
+  const b = a * 60
+  const c = b * 24
+  const d = c * 365
+  const e = c * 30
+  
+  useEffect(() => {
+    const startDate = new Date("2023-01-01T00:00:00Z")
 
-function Gaming() {
-  return (
-    <section>
-      gaming section
-    </section>
-  )
-}
+    const updateCounter = () => {
+      const now = new Date()
+      const diff = now.getTime() - startDate.getTime()
 
-function Me() {
+
+      const years = Math.floor(diff / (d))
+      const months = Math.floor((diff % (d)) / (e))
+      const days = Math.floor((diff % (e)) / (c))
+      
+      const hours = String(Math.floor((diff % (c)) / (b))).padStart(2, '0')
+      const minutes = String(Math.floor((diff % (b)) / (a))).padStart(2, '0')
+      const seconds = String(Math.floor((diff % (a)) / 1000)).padStart(2, '0')
+
+      if (counterRef.current) {
+        counterRef.current.textContent = `${years}y ${months}m ${days}d - ${hours}:${minutes}:${seconds}`
+      }
+    }
+
+    updateCounter()
+    const intervalId = setInterval(updateCounter, 1000)
+
+    return () => clearInterval(intervalId)
+  })
+
+  const name = "Trabajando en ello"
+  const description = (
+    <>
+      Actualmente no hay proyectos para mostrar aquí, puedes ver mi perfil de <a href="https://github.com/Hyromy" className="text-accent hover:underline" target="_blank" rel="noopener noreferrer">GitHub</a> si te gana la curiosidad.
+    </>
+  )
+
+  const projects = [
+    { name, description, type: 1 },
+    { name, description, type: 2 },
+    { name, description, type: 3 },
+  ]
+  projects.push(...projects)
+  projects.push(...projects)
+
+  const ACCENT_CLASSES = {
+    1: {
+      border: "border-accent",
+      hoverBorder: "hover:border-accent",
+      bg: "bg-accent",
+      hoverText: "group-hover:text-accent",
+    },
+    2: {
+      border: "border-accent-alt",
+      hoverBorder: "hover:border-accent-alt",
+      bg: "bg-accent-alt",
+      hoverText: "group-hover:text-accent-alt",
+    },
+    3: {
+      border: "border-accent-neon",
+      hoverBorder: "hover:border-accent-neon",
+      bg: "bg-accent-neon",
+      hoverText: "group-hover:text-accent-neon",
+    },
+  } as const
+
+  const getAccentClasses = (type: number) => {
+    return ACCENT_CLASSES[type as keyof typeof ACCENT_CLASSES] || ACCENT_CLASSES[1]
+  }
+
+  const counter = (
+    <strong
+      className="text-accent font-mono"
+      ref={counterRef}
+    ></strong>
+  )
+
   return (
-    <section>
-      me section
+    <section className="mb-8">
+      <h3 className="text-5xl font-bold max-w-7xl mx-auto px-4">
+        Software section
+      </h3>
+      <article>
+        <div className="flex flex-col gap-2 max-w-7xl w-full mx-auto px-4">
+          <h4 className="text-2xl font-bold">
+            Proyectos
+          </h4>
+          <span>
+            Un vistazo rápido a los <strong className="text-accent">??</strong> proyectos que he creado o donde he colaborado.
+            Ha pasado {counter} desde que empece a dedicarme al desarrollo de sistemas.
+            Unos proyectos son más útiles que otros, pero sigue siendo divertido hacerlos.
+          </span>
+        </div>
+        <InfiniteCarousel
+          gap={4}
+          items={projects.map((project, idx) => {
+            const accent = getAccentClasses(project.type)
+
+            return (
+              <MagneticCard
+                key={idx}
+                action="attract"
+                className={`border-2 border-border p-2 my-5 bg-bg w-64 flex flex-col ${accent.hoverBorder} group`}
+                placeholder={accent.bg}
+              >
+                <span className={`${accent.hoverText} font-bold text-lg mb-2`}>
+                  {project.name}
+                </span>
+                <span>
+                  {project.description}
+                </span>
+              </MagneticCard>
+            )
+          })}
+        />
+      </article>
+      {/* <article>
+        <h4>
+          Cajon de herramientas
+        </h4>
+        <div>
+          cajoncito
+        </div>
+      </article> */}
     </section>
   )
 }
