@@ -7,7 +7,7 @@
 ![TailwindCSS](https://img.shields.io/badge/Tailwind-06B6D4?logo=tailwindcss&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-Sitio web busca representa mi identidad, un espacio donde pueda exhibir notas, ideas, proyectos, actividades, pensamientos impulsivos, deshacerlos y rehacerlos cuantas veces haga falta. Pueden no ser buenas ideas ni ser perfectas, pero no dejan de ser ideas y eso está bien.
+Sitio web busca representa mi identidad, un espacio donde pueda exhibir notas, ideas, proyectos, actividades, pensamientos intrusivos, deshacerlos y rehacerlos cuantas veces haga falta. Pueden no ser buenas ideas ni ser perfectas, pero no dejan de ser ideas y eso está bien.
 
 Esta web expone lo que me gusta y puedo hacer, solo es un pequeño espacio, nada especial.
 
