@@ -5,6 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hyromy Garden</title>
+    <script>
+      (function () {
+        document.documentElement.classList.add("no-transitions")
+        window.addEventListener("load", () => {
+          document.documentElement.classList.remove("no-transitions")
+        })
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
