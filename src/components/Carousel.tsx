@@ -15,14 +15,14 @@ type InfiniteCarouselProps = {
  * @param items - An array of React nodes to be displayed in the carousel.
  * @param speed - The base speed of the carousel. Default is 0.25.
  * @param gap - The gap between items in the carousel. Default is undefined.
- * @param maxBoost - The maximum boost factor when dragging. Default is 8.
+ * @param maxBoost - The maximum boost factor when dragging. Default is 16.
  * @param noControls - Whether to exclude the drag controls. Default is false.
  */
 export function InfiniteCarousel({
   items,
   speed = 0.25,
   gap,
-  maxBoost = 8,
+  maxBoost = 16,
   noControls = false,
 }: InfiniteCarouselProps) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -37,6 +37,8 @@ export function InfiniteCarousel({
   const isDraggingRef = useRef(false)
   const dragBoost = useRef(0)
 
+  const gapStyle = gap ? `${gap * 0.25}rem` : "0px"
+
   useEffect(() => {
     const animate = () => {
       const boost = dragBoost.current * maxBoost
@@ -50,15 +52,17 @@ export function InfiniteCarousel({
         const ul = containerRef.current.firstElementChild as HTMLElement
         if (ul) {
           const width = ul.offsetWidth
-          const gapPx = parseFloat(
-            getComputedStyle(containerRef.current).columnGap || "0"
-          )
+          const rawGap = getComputedStyle(containerRef.current).columnGap
+          const parsedGap = parseFloat(rawGap)
+          const gapPx = Number.isNaN(parsedGap) ? 0 : parsedGap
           const loopWidth = width + gapPx
 
-          if (position.current <= -loopWidth) {
-            position.current += loopWidth
-          } else if (position.current > 0) {
-            position.current -= loopWidth
+          if (loopWidth > 0) {
+            if (position.current <= -loopWidth) {
+              position.current += loopWidth
+            } else if (position.current > 0) {
+              position.current -= loopWidth
+            }
           }
 
           containerRef.current.style.transform = `translateX(${position.current}px)`
@@ -104,10 +108,11 @@ export function InfiniteCarousel({
     setNotchOffsetPx(0)
   }
 
-  const gapClassname = gap ? `gap-${gap}` : ""
-
   const ul = (
-    <ul className={`flex items-center justify-center md:justify-start shrink-0 ${gapClassname}`}>
+    <ul
+      className="flex items-center justify-center md:justify-start shrink-0"
+      style={{ gap: gapStyle }}
+    >
       {items.map((item, idx) => (
         <li key={idx} className="shrink-0">
           {item}
@@ -123,7 +128,11 @@ export function InfiniteCarousel({
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        <div ref={containerRef} className={`flex ${gapClassname} w-max`}>
+        <div
+          ref={containerRef}
+          className="flex w-max"
+          style={{ gap: gapStyle }}
+        >
           {ul}
           {React.cloneElement(ul, { key: "duplicate", "aria-hidden": true })}
         </div>

@@ -152,7 +152,7 @@ function Software() {
           </span>
         </div>
         <InfiniteCarousel
-          gap={4}
+          gap={6}
           items={projects.map((project, idx) => {
             const accent = getAccentClasses(project.type)
 
