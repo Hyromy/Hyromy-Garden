@@ -8,6 +8,10 @@
     font-family: "Monocraft";
     src: url("/fonts/Monocraft.ttf");
 }
+@font-face {
+    font-family: "Outfit";
+    src: url("/fonts/Outfit-Regular.ttf");
+}
 
 @theme {
     --color-bg: var(--bg);
@@ -28,6 +32,7 @@
 
     --font-doto: "Doto", monospace;
     --font-monocraft: "Monocraft", monospace;
+    --font-outfit: "Outfit", sans-serif;
 }
 
 :root {
@@ -46,21 +51,6 @@
     --accent-glow: rgba(0, 187, 255, 0.25);
     --accent-alt: #ff0055;
     --accent-neon: #ccff00;
-}
-
-.light {
-    --bg: #f0f4f8;
-    --surface: #ffffff;
-    --surface-hover: #e2e8f0;
-    --fg: #0f172a;
-    --fg-dim: #64748b;
-    --fg-bright: #000000;
-    --border: #cbd5e1;
-    --border-active: #0ea5e9;
-    --accent: #0ea5e9;
-    --accent-glow: rgba(14, 165, 233, 0.2);
-    --accent-alt: #e11d48;
-    --accent-neon: #65a30d;
 }
 
 @layer base {
@@ -83,7 +73,7 @@
     body {
         background-color: var(--bg);
         color: var(--fg);
-        font-family: var(--font-mono);
+        font-family: var(--font-outfit);
 
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;

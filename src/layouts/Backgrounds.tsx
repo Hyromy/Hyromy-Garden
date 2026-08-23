@@ -17,7 +17,7 @@ type BackgroundProps = {
  * A background component that can display different patterns.
  * 
  * @param children - The content to be displayed on top of the background.
- * @param type - The type of background pattern. Can be "solid", "dotted", or "square". Default is "solid".
+ * @param type - The type of background pattern. Can be "solid", "dotted", or "square".
  * @param bgColor - The background color. Default is "#09090b".
  * @param primaryColor - The primary color used in the pattern. Default is "#3f3f46".
  * @param gridSize - The size of the grid for the pattern. Default is "32px".
@@ -27,9 +27,9 @@ type BackgroundProps = {
  */
 export function Background({ 
   children, 
-  type = "solid",
+  type,
   bgColor = "var(--bg)",
-  primaryColor = "var(--surface-hover)",
+  primaryColor = "var(--fg-dim)",
   gridSize = "32px",
   thickness = "1px",
   className = ""
