@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react"
 import { MagneticCard } from "../components/Card"
 import { InfiniteCarousel } from "../components/Carousel"
 import { Background } from "../layouts/Backgrounds"
+import CajonHerramientas from "../components/Bento"
+import { TelescopeIcon } from "lucide-react"
 
 export default function Index() {
   return (
@@ -23,9 +25,6 @@ export default function Index() {
         </MagneticCard>
       </div>
       <Software />
-      {/* <Workshop />
-      <Gaming />
-      <Me /> */}
     </Background>
   )
 }
@@ -129,10 +128,15 @@ function Software() {
   }
 
   const counter = (
-    <strong
-      className="text-accent font-mono"
+    <span
       ref={counterRef}
-    ></strong>
+      className="text-accent font-mono bg-fg/25 px-1 py-0.5 rounded-sm"
+    />
+  )
+  const projectBadge = (
+    <span className="text-accent font-mono bg-fg/25 px-1 py-0.5 rounded-sm">
+      ??
+    </span>
   )
 
   return (
@@ -145,11 +149,11 @@ function Software() {
           <h4 className="text-2xl font-bold">
             Proyectos
           </h4>
-          <span>
-            Un vistazo rápido a los <strong className="text-accent">??</strong> proyectos que he creado o donde he colaborado.
+          <p>
+            Un vistazo rápido a los {projectBadge} proyectos que he creado o donde he colaborado.
             Ha pasado {counter} desde que empece a dedicarme al desarrollo de sistemas.
             Unos proyectos son más útiles que otros, pero sigue siendo divertido hacerlos.
-          </span>
+          </p>
         </div>
         <InfiniteCarousel
           gap={6}
@@ -174,14 +178,29 @@ function Software() {
           })}
         />
       </article>
-      {/* <article>
-        <h4>
+      <article className="flex flex-col gap-2 max-w-7xl w-full mx-auto px-4">
+        <h4 className="text-2xl font-bold">
           Cajon de herramientas
         </h4>
-        <div>
-          cajoncito
-        </div>
-      </article> */}
+        <CajonHerramientas
+          tools={[
+            {
+              name: "test",
+              description: "desc",
+              color: "#ff0000",
+              id: "1",
+              icon: TelescopeIcon
+            },
+            {
+              name: "test 2",
+              description: "desc 2",
+              color: "#ffff00",
+              id: "2",
+              icon: TelescopeIcon
+            }
+          ]}
+        />
+      </article>
     </section>
   )
 }
